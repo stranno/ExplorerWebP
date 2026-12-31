@@ -1,17 +1,11 @@
-## ExplorerWebP 1.1.0
+## ExplorerWebP 1.2.0
 
-The **Convert to WebP** command now has its own icon. The landscape line continues into an arrow, matching the artwork in both README files.
+Install from any folder without Git, a developer workspace or administrator rights.
 
-- Includes the editable SVG, a transparent 512 px PNG and a Windows ICO with ten sizes from 16 to 256 px.
-- Registers the icon for the current user. Uninstalling removes the menu entry and its icon registration together.
-- Keeps the existing conversion settings and behavior.
+1. Make sure ImageMagick 7 is on PATH. Run `magick -version` to check.
+2. Download [Source code (zip)](https://github.com/stranno/ExplorerWebP/archive/refs/tags/v1.2.0.zip) and extract the whole archive.
+3. Double-click **Install.cmd** in the extracted folder. After a successful installation, you can delete the download and extracted files.
 
-### Install or update
+The script, icon and uninstaller live in `%LOCALAPPDATA%\\ExplorerWebP`. Edit **Settings.ps1** there to adjust quality, dimensions and language. Run **Uninstall.cmd** there to remove the menu entry and installed files while keeping your settings.
 
-Download [Source code (zip)](https://github.com/stranno/ExplorerWebP/archive/refs/tags/v1.1.0.zip) and extract the contents of the top-level folder into `C:\github\ExplorerWebP`. Keep the docs folder beside the script. If you edited the previous script, save your settings first and reapply them to the new copy. Run the following in Windows PowerShell with ImageMagick 7 on PATH.
-
-```powershell
-powershell.exe -NoProfile -ExecutionPolicy Bypass -File "C:\github\ExplorerWebP\ExplorerWebP.ps1" -Install
-```
-
-On Windows 11, open **Show more options** to see the command. No administrator rights are needed.
+Upgrading from 1.0 or 1.1? Copy any custom values from your old script to Settings.ps1 once before deleting the old folder. Future updates preserve that file.

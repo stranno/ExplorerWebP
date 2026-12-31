@@ -7,28 +7,26 @@
 <p align="center"><a href="./README.md"><img src="./docs/en.svg" alt="Read in English" align="middle"></a> &nbsp; <strong>✓ Español</strong></p>
 
 <p align="center">
-  <a href="https://github.com/stranno/ExplorerWebP/archive/refs/tags/v1.1.0.zip"><strong>↓ Descargar ZIP</strong></a>
+  <a href="https://github.com/stranno/ExplorerWebP/archive/refs/tags/v1.2.0.zip"><strong>↓ Descargar ZIP</strong></a>
   &nbsp; · &nbsp; <a href="#configuración">Configuración</a>
   &nbsp; · &nbsp; <a href="#desinstalar">Desinstalar</a>
 </p>
 
 Selecciona una o varias imágenes, haz clic derecho y elige **Convertir a WebP**. En Windows 11, abre primero **Mostrar más opciones**.
 
-## Instalación
+## Instalación y actualización
 
-Conserva la carpeta `docs` junto al script. El Explorador carga el icono desde `docs/icon.ico`. Para actualizar desde v1.0.0, guarda tus ajustes personalizados, actualiza los archivos, recupera tus ajustes y vuelve a ejecutar `-Install`. Puedes hacerlo sin desinstalar la versión anterior.
+1. En Windows PowerShell 5, comprueba que ImageMagick 7 está en el PATH con `magick -version`.
+2. Descarga el ZIP y extrae **todo su contenido** en cualquier carpeta.
+3. Haz doble clic en **Install.cmd**. No necesitas Git ni permisos de administrador.
 
-Necesitas Windows PowerShell 5 e ImageMagick 7 en el PATH. Comprueba que funciona con `magick -version`. Extrae el ZIP en `C:\github\ExplorerWebP` y ejecuta el siguiente comando sin permisos de administrador.
+Cuando termine la instalación, puedes borrar el ZIP y la carpeta extraída. El programa y su icono se guardan en `%LOCALAPPDATA%\ExplorerWebP`.
 
-```powershell
-powershell.exe -NoProfile -ExecutionPolicy Bypass -File "C:\github\ExplorerWebP\ExplorerWebP.ps1" -Install
-```
-
-El Explorador ejecuta el script una vez por cada archivo que Windows reconoce como imagen. Si seleccionas más de 15 archivos y el comando desaparece, prueba con grupos más pequeños.
+Para actualizar, repite los mismos pasos. Si personalizaste la versión 1.0 o 1.1, copia una vez los valores del script anterior a `Settings.ps1` antes de borrar la carpeta antigua. Las siguientes actualizaciones conservarán ese archivo.
 
 ## Configuración
 
-Edita [ExplorerWebP.ps1](ExplorerWebP.ps1) y guárdalo en UTF-8 con BOM. La calidad y los límites se aplican en la siguiente conversión.
+Pulsa **Win + R**, escribe `%LOCALAPPDATA%\ExplorerWebP` y abre **Settings.ps1** con el Bloc de notas. La calidad y los límites se aplican en la siguiente conversión.
 
 | Variable | Valor inicial | Función |
 | --- | ---: | --- |
@@ -40,12 +38,12 @@ El valor cero desactiva el límite correspondiente. Para limitar solo el ancho a
 
 El script corrige la orientación antes de redimensionar, conserva las proporciones y nunca amplía la imagen. Solo convierte el primer fotograma o la primera página. Cada copia se guarda junto al original como `foto.webp`, `foto (2).webp` y así sucesivamente, sin sobrescribir archivos.
 
-Con `$Language = 'auto'`, el menú y los mensajes aparecen en español si Windows está en español y en inglés en los demás casos. Puedes elegir `'es'` o `'en'`. Vuelve a ejecutar `-Install` para actualizar el idioma del menú.
+Con `$Language = 'auto'`, el menú y los mensajes aparecen en español si Windows está en español y en inglés en los demás casos. Puedes elegir `'es'` o `'en'`. Para cambiar también el idioma del menú, ejecuta este comando en PowerShell.
+
+```powershell
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File "$env:LOCALAPPDATA\ExplorerWebP\ExplorerWebP.ps1" -Install
+```
 
 ## Desinstalar
 
-```powershell
-powershell.exe -NoProfile -ExecutionPolicy Bypass -File "C:\github\ExplorerWebP\ExplorerWebP.ps1" -Uninstall
-```
-
-El comando elimina la opción del menú de tu usuario. Después puedes borrar el script o moverlo y volver a instalarlo.
+Abre `%LOCALAPPDATA%\ExplorerWebP` y haz doble clic en **Uninstall.cmd**. Se eliminan la opción del menú, el script, el icono y el desinstalador. Si prefieres descartar tus ajustes, borra también `Settings.ps1`.

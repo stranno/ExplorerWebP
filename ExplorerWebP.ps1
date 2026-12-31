@@ -1,7 +1,7 @@
 ﻿#requires -Version 5.0
 param([switch]$Install, [switch]$Uninstall, [switch]$Explorer, [string]$Path)
 
-# Edit these settings and save. Zero disables a dimension limit.
+# Defaults for new installations. Edit Settings.ps1 after installation.
 $Quality = 85
 $MaxWidth = 1920
 $MaxHeight = 1920
@@ -9,6 +9,15 @@ $MaxHeight = 1920
 $Language = 'auto'  # auto, en or es. Run -Install again to update the menu label.
 
 $ErrorActionPreference = 'Stop'
+$app = Join-Path $env:LOCALAPPDATA 'ExplorerWebP'
+$scriptFile = Join-Path $app 'ExplorerWebP.ps1'
+$settings = Join-Path $app 'Settings.ps1'
+$icon = Join-Path $app 'icon.ico'
+$remover = Join-Path $app 'Uninstall.cmd'
+if (!$Uninstall -and ($Install -or $PSCommandPath -eq $scriptFile) -and [IO.File]::Exists($settings)) {
+    . $settings
+}
+$preferredLanguage = $Language
 if ($Language -eq 'auto') { $Language = (Get-UICulture).TwoLetterISOLanguageName }
 if ($Language -eq 'es') {
     $label = 'Convertir a WebP'
@@ -31,25 +40,48 @@ try {
         if (Test-Path -LiteralPath $key) {
             Remove-Item -LiteralPath $key -Recurse -Force
         }
+        foreach ($fileToRemove in @($icon, $remover, $scriptFile)) {
+            [IO.File]::Delete($fileToRemove)
+        }
         return
     }
 
     $magick = (Get-Command magick.exe -CommandType Application -ErrorAction SilentlyContinue | Select-Object -First 1).Source
     if (!$magick) { throw $missing }
     if ($Install) {
-        $icon = Join-Path $PSScriptRoot 'docs/icon.ico'
-        if (!(Test-Path -LiteralPath $icon -PathType Leaf)) {
-            if ($Language -eq 'es') { throw "Falta el icono. Extrae el ZIP completo. $icon" }
-            throw "Missing icon. Extract the entire ZIP. $icon"
+        if ($PSCommandPath -ne $scriptFile) {
+            $sourceIcon = Join-Path $PSScriptRoot 'docs/icon.ico'
+            $sourceRemover = Join-Path $PSScriptRoot 'Uninstall.cmd'
+            foreach ($asset in @($sourceIcon, $sourceRemover)) {
+                if (![IO.File]::Exists($asset)) {
+                    if ($Language -eq 'es') { throw "Extrae el ZIP completo. Falta $asset" }
+                    throw "Extract the entire ZIP. Missing $asset"
+                }
+            }
+            [void][IO.Directory]::CreateDirectory($app)
+            [IO.File]::Copy($sourceIcon, $icon, $true)
+            [IO.File]::Copy($sourceRemover, $remover, $true)
+            [IO.File]::Copy($PSCommandPath, $scriptFile, $true)
+        }
+        if (![IO.File]::Exists($settings)) {
+            @(
+                '# Set either dimension to 0 to disable its limit.'
+                ('$Quality = {0}' -f $Quality)
+                ('$MaxWidth = {0}' -f $MaxWidth)
+                ('$MaxHeight = {0}' -f $MaxHeight)
+                '# auto, en or es. Run -Install again to update the menu label.'
+                ('$Language = ''{0}''' -f $preferredLanguage)
+            ) | Set-Content -LiteralPath $settings -Encoding UTF8
         }
         # Explorer runs the Document verb once per selected image.
-        $command = '"{0}\System32\WindowsPowerShell\v1.0\powershell.exe" -NoProfile -NonInteractive -WindowStyle Hidden -ExecutionPolicy Bypass -File "{1}" -Explorer -Path "%1"' -f $env:SystemRoot, $PSCommandPath
+        $command = '"{0}\System32\WindowsPowerShell\v1.0\powershell.exe" -NoProfile -NonInteractive -WindowStyle Hidden -ExecutionPolicy Bypass -File "{1}" -Explorer -Path "%1"' -f $env:SystemRoot, $scriptFile
         New-Item -Path "$key\command" -Force | Out-Null
         Set-Item -LiteralPath "$key\command" -Value $command
         Set-ItemProperty -LiteralPath $key -Name MultiSelectModel -Value 'Document'
         Set-ItemProperty -LiteralPath $key -Name MUIVerb -Value $label
         Set-ItemProperty -LiteralPath $key -Name Icon -Value ('"{0}",0' -f $icon)
         Write-Output $installed
+        Write-Output $settings
         return
     }
 
