@@ -1,11 +1,7 @@
-## ExplorerWebP 1.2.0
+## ExplorerWebP 1.2.1
 
-Install from any folder without Git, a developer workspace or administrator rights.
+Fixes a missing icon next to **Convert to WebP** in the classic Windows context menu. The installer now registers the standalone ICO path directly, without surrounding quotes or a resource index.
 
-1. Make sure ImageMagick 7 is on PATH. Run `magick -version` to check.
-2. Download [Source code (zip)](https://github.com/stranno/ExplorerWebP/archive/refs/tags/v1.2.0.zip) and extract the whole archive.
-3. Double-click **Install.cmd** in the extracted folder. After a successful installation, you can delete the download and extracted files.
+Download [Source code (zip)](https://github.com/stranno/ExplorerWebP/archive/refs/tags/v1.2.1.zip), extract all files and double-click **Install.cmd**. Your existing Settings.ps1 is preserved. There is no need to uninstall or restart Explorer.
 
-The script, icon and uninstaller live in `%LOCALAPPDATA%\\ExplorerWebP`. Edit **Settings.ps1** there to adjust quality, dimensions and language. Run **Uninstall.cmd** there to remove the menu entry and installed files while keeping your settings.
-
-Upgrading from 1.0 or 1.1? Copy any custom values from your old script to Settings.ps1 once before deleting the old folder. Future updates preserve that file.
+If you already fixed the registry value manually, the icon will continue to work. This update keeps the fix in place on future installations.

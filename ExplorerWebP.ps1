@@ -79,7 +79,8 @@ try {
         Set-Item -LiteralPath "$key\command" -Value $command
         Set-ItemProperty -LiteralPath $key -Name MultiSelectModel -Value 'Document'
         Set-ItemProperty -LiteralPath $key -Name MUIVerb -Value $label
-        Set-ItemProperty -LiteralPath $key -Name Icon -Value ('"{0}",0' -f $icon)
+        # Use the standalone ICO path without quotes or a resource index.
+        Set-ItemProperty -LiteralPath $key -Name Icon -Value $icon
         Write-Output $installed
         Write-Output $settings
         return
