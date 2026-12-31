@@ -7,7 +7,7 @@
 <p align="center"><a href="./README.md"><img src="./docs/en.svg" alt="Read in English" align="middle"></a> &nbsp; <strong>✓ Español</strong></p>
 
 <p align="center">
-  <a href="https://github.com/stranno/ExplorerWebP/releases/download/v1.1.0/ExplorerWebP-v1.1.0.zip"><strong>↓ Descargar ZIP</strong></a>
+  <a href="https://github.com/stranno/ExplorerWebP/archive/refs/tags/v1.1.0.zip"><strong>↓ Descargar ZIP</strong></a>
   &nbsp; · &nbsp; <a href="#configuración">Configuración</a>
   &nbsp; · &nbsp; <a href="#desinstalar">Desinstalar</a>
 </p>

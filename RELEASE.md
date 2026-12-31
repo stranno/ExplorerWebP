@@ -8,7 +8,7 @@ The **Convert to WebP** command now has its own icon. The landscape line continu
 
 ### Install or update
 
-Download **ExplorerWebP-v1.1.0.zip** and extract the entire archive. Keep the docs folder beside the script. If you edited the previous script, save your settings first and reapply them to the new copy. Run the following in Windows PowerShell with ImageMagick 7 on PATH.
+Download [Source code (zip)](https://github.com/stranno/ExplorerWebP/archive/refs/tags/v1.1.0.zip) and extract the contents of the top-level folder into `C:\github\ExplorerWebP`. Keep the docs folder beside the script. If you edited the previous script, save your settings first and reapply them to the new copy. Run the following in Windows PowerShell with ImageMagick 7 on PATH.
 
 ```powershell
 powershell.exe -NoProfile -ExecutionPolicy Bypass -File "C:\github\ExplorerWebP\ExplorerWebP.ps1" -Install
