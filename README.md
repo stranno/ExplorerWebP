@@ -7,7 +7,7 @@
 <p align="center"><strong>✓ English</strong> &nbsp; <a href="./README.es.md"><img src="./docs/es.svg" alt="Leer en español" align="middle"></a></p>
 
 <p align="center">
-  <a href="https://github.com/stranno/ExplorerWebP/releases/download/v1.0.0/ExplorerWebP-v1.0.0.zip"><strong>↓ Download ZIP</strong></a>
+  <a href="https://github.com/stranno/ExplorerWebP/releases/download/v1.1.0/ExplorerWebP-v1.1.0.zip"><strong>↓ Download ZIP</strong></a>
   &nbsp; · &nbsp; <a href="#settings">Settings</a>
   &nbsp; · &nbsp; <a href="#uninstall">Uninstall</a>
 </p>
@@ -15,6 +15,8 @@
 Right-click one or more images in Windows File Explorer and choose **Convert to WebP** (or **Convertir a WebP** on Spanish systems). On Windows 11, open **Show more options** first.
 
 ## Install
+
+Keep the `docs` folder next to the script. File Explorer loads `docs/icon.ico` from there. To upgrade from v1.0.0, save any custom settings, update the files, restore your settings and run `-Install` again. You can skip uninstalling.
 
 Use Windows PowerShell 5 with ImageMagick 7 on PATH. Run `magick -version` to check the installation. Extract the ZIP to `C:\github\ExplorerWebP` and run this command as your regular user.
 

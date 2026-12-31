@@ -1,8 +1,8 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 104 104" width="104" height="104" role="img" aria-label="ExplorerWebP">
-  <rect x="2" y="2" width="100" height="100" rx="24" fill="#103550"/>
-  <path fill="#f8c962" d="M14 30q0-6 6-6h23l8 8h32q7 0 7 7v36H14Z"/>
-  <rect x="14" y="38" width="76" height="43" rx="6" fill="#4ecdc4"/>
-  <path fill="#103550" d="m19 76 21-24 13 14 9-9 20 19Z"/>
-  <circle cx="71" cy="49" r="6" fill="#fff"/>
-  <path d="M52 81h34m-9-9 9 9-9 9" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32" fill="none">
+  <title>ExplorerWebP</title>
+  <g fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+    <path stroke="#768394" d="M25 12V8a3 3 0 0 0-3-3H6a3 3 0 0 0-3 3v16a3 3 0 0 0 3 3h12"/>
+    <path stroke="#258F88" d="m3 22 7-7 6 6h13m-5-5 5 5-5 5"/>
+  </g>
+  <circle cx="17" cy="11" r="2" fill="#768394"/>
 </svg>

@@ -7,7 +7,7 @@
 <p align="center"><a href="./README.md"><img src="./docs/en.svg" alt="Read in English" align="middle"></a> &nbsp; <strong>✓ Español</strong></p>
 
 <p align="center">
-  <a href="https://github.com/stranno/ExplorerWebP/releases/download/v1.0.0/ExplorerWebP-v1.0.0.zip"><strong>↓ Descargar ZIP</strong></a>
+  <a href="https://github.com/stranno/ExplorerWebP/releases/download/v1.1.0/ExplorerWebP-v1.1.0.zip"><strong>↓ Descargar ZIP</strong></a>
   &nbsp; · &nbsp; <a href="#configuración">Configuración</a>
   &nbsp; · &nbsp; <a href="#desinstalar">Desinstalar</a>
 </p>
@@ -15,6 +15,8 @@
 Selecciona una o varias imágenes, haz clic derecho y elige **Convertir a WebP**. En Windows 11, abre primero **Mostrar más opciones**.
 
 ## Instalación
+
+Conserva la carpeta `docs` junto al script. El Explorador carga el icono desde `docs/icon.ico`. Para actualizar desde v1.0.0, guarda tus ajustes personalizados, actualiza los archivos, recupera tus ajustes y vuelve a ejecutar `-Install`. Puedes hacerlo sin desinstalar la versión anterior.
 
 Necesitas Windows PowerShell 5 e ImageMagick 7 en el PATH. Comprueba que funciona con `magick -version`. Extrae el ZIP en `C:\github\ExplorerWebP` y ejecuta el siguiente comando sin permisos de administrador.
 

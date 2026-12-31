@@ -37,12 +37,18 @@ try {
     $magick = (Get-Command magick.exe -CommandType Application -ErrorAction SilentlyContinue | Select-Object -First 1).Source
     if (!$magick) { throw $missing }
     if ($Install) {
+        $icon = Join-Path $PSScriptRoot 'docs/icon.ico'
+        if (!(Test-Path -LiteralPath $icon -PathType Leaf)) {
+            if ($Language -eq 'es') { throw "Falta el icono. Extrae el ZIP completo. $icon" }
+            throw "Missing icon. Extract the entire ZIP. $icon"
+        }
         # Explorer runs the Document verb once per selected image.
         $command = '"{0}\System32\WindowsPowerShell\v1.0\powershell.exe" -NoProfile -NonInteractive -WindowStyle Hidden -ExecutionPolicy Bypass -File "{1}" -Explorer -Path "%1"' -f $env:SystemRoot, $PSCommandPath
         New-Item -Path "$key\command" -Force | Out-Null
         Set-Item -LiteralPath "$key\command" -Value $command
         Set-ItemProperty -LiteralPath $key -Name MultiSelectModel -Value 'Document'
         Set-ItemProperty -LiteralPath $key -Name MUIVerb -Value $label
+        Set-ItemProperty -LiteralPath $key -Name Icon -Value ('"{0}",0' -f $icon)
         Write-Output $installed
         return
     }
